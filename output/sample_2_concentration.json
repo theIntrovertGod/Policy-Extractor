@@ -1,0 +1,96 @@
+{
+  "source": {
+    "section_number": "7.3",
+    "section_title": "PORTFOLIO CONCENTRATION LIMITS",
+    "document_id": "sample_2_concentration"
+  },
+  "extracted_at": "2026-05-11T12:00:00+00:00",
+  "rule_count": 5,
+  "rules": [
+    {
+      "id": "7.3-i",
+      "clause": "i",
+      "rule_type": "portfolio_limit",
+      "applicability": "portfolio",
+      "description": "Max concentration from any single state",
+      "constraint": {
+        "subject": "portfolio.pct_value_from_single_state",
+        "operator": "<=",
+        "value": 25,
+        "unit": "%"
+      },
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": null,
+      "raw_text": "No more than 25% of the total portfolio value shall consist of policies originating from any single state."
+    },
+    {
+      "id": "7.3-ii",
+      "clause": "ii",
+      "rule_type": "portfolio_limit",
+      "applicability": "portfolio",
+      "description": "Max concentration of high-coverage policies above $1.5M",
+      "constraint": {
+        "subject": "portfolio.pct_value_coverage_above_1500000",
+        "operator": "<=",
+        "value": 10,
+        "unit": "%"
+      },
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": null,
+      "raw_text": "No more than 10% of the total portfolio value shall consist of policies with a coverage amount exceeding $1,500,000."
+    },
+    {
+      "id": "7.3-iii",
+      "clause": "iii",
+      "rule_type": "threshold",
+      "applicability": "portfolio",
+      "description": "Minimum weighted average credit score across portfolio",
+      "constraint": {
+        "subject": "portfolio.weighted_avg_credit_score",
+        "operator": ">=",
+        "value": 720,
+        "unit": null
+      },
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": null,
+      "raw_text": "The weighted average credit score across all policies in the portfolio shall not be less than 720."
+    },
+    {
+      "id": "7.3-iv",
+      "clause": "iv",
+      "rule_type": "portfolio_limit",
+      "applicability": "portfolio",
+      "description": "Max concentration of policies with applicant under age 25",
+      "constraint": {
+        "subject": "portfolio.pct_value_primary_applicant_under_25",
+        "operator": "<=",
+        "value": 5,
+        "unit": "%"
+      },
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": null,
+      "raw_text": "No more than 5% of the total portfolio value shall consist of policies where the primary applicant is under 25 years of age."
+    },
+    {
+      "id": "7.3-v",
+      "clause": "v",
+      "rule_type": "threshold",
+      "applicability": "portfolio",
+      "description": "Maximum weighted average debt-to-income ratio across portfolio",
+      "constraint": {
+        "subject": "portfolio.weighted_avg_debt_to_income_ratio",
+        "operator": "<=",
+        "value": 35,
+        "unit": "%"
+      },
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": null,
+      "raw_text": "The weighted average debt-to-income ratio shall not exceed 35%."
+    }
+  ]
+}

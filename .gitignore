@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.env
+
+# Spring Boot project (not part of assignment)
+extractor/
+
+# IDE
+.idea/
+*.iml

@@ -1,0 +1,127 @@
+{
+  "source": {
+    "section_number": "12.2",
+    "section_title": "FEES AND CHARGES",
+    "document_id": "sample_3_fees"
+  },
+  "extracted_at": "2026-05-11T12:00:00+00:00",
+  "rule_count": 5,
+  "rules": [
+    {
+      "id": "12.2-a",
+      "clause": "a",
+      "rule_type": "fee",
+      "applicability": "per_application",
+      "description": "One-time processing fee on submission",
+      "constraint": null,
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": {
+        "fee_name": "Processing Fee",
+        "fee_structure": "fixed",
+        "fixed_amount": 500,
+        "rate": null,
+        "rate_basis": null,
+        "rate_period": "one_time",
+        "payment_frequency": "one_time",
+        "minimum_amount": null,
+        "maximum_amount": null,
+        "trigger_condition": null
+      },
+      "raw_text": "Processing Fee: A one-time fee of $500 per application, due upon submission."
+    },
+    {
+      "id": "12.2-b",
+      "clause": "b",
+      "rule_type": "fee",
+      "applicability": "per_policy",
+      "description": "Annual service fee on outstanding coverage, billed monthly",
+      "constraint": null,
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": {
+        "fee_name": "Annual Service Fee",
+        "fee_structure": "percentage",
+        "fixed_amount": null,
+        "rate": 0.35,
+        "rate_basis": "outstanding_coverage_amount",
+        "rate_period": "per_annum",
+        "payment_frequency": "monthly",
+        "minimum_amount": null,
+        "maximum_amount": null,
+        "trigger_condition": null
+      },
+      "raw_text": "Annual Service Fee: 0.35% per annum of the outstanding coverage amount, payable monthly."
+    },
+    {
+      "id": "12.2-c",
+      "clause": "c",
+      "rule_type": "fee",
+      "applicability": "per_policy",
+      "description": "Late payment fee triggered after 15-day grace period",
+      "constraint": null,
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": {
+        "fee_name": "Late Payment Fee",
+        "fee_structure": "percentage",
+        "fixed_amount": null,
+        "rate": 2.0,
+        "rate_basis": "overdue_amount",
+        "rate_period": null,
+        "payment_frequency": "conditional",
+        "minimum_amount": 25,
+        "maximum_amount": 500,
+        "trigger_condition": "scheduled payment is more than 15 days overdue"
+      },
+      "raw_text": "Late Payment Fee: If any scheduled payment is more than 15 days overdue, a fee of 2% of the overdue amount shall apply, subject to a minimum of $25 and a maximum of $500."
+    },
+    {
+      "id": "12.2-d",
+      "clause": "d",
+      "rule_type": "fee",
+      "applicability": "per_policy",
+      "description": "Early termination fee equal to 3 months of annual service fee",
+      "constraint": null,
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": {
+        "fee_name": "Early Termination Fee",
+        "fee_structure": "formula",
+        "fixed_amount": null,
+        "rate": null,
+        "rate_basis": "annual_service_fee",
+        "rate_period": null,
+        "payment_frequency": "conditional",
+        "minimum_amount": null,
+        "maximum_amount": null,
+        "trigger_condition": "policy is cancelled within the first 24 months",
+        "formula_description": "3 x (annual_service_fee / 12) — requires resolving 12.2-b to compute numeric value"
+      },
+      "raw_text": "Early Termination Fee: If the policy is cancelled within the first 24 months, the applicant shall pay a fee equal to 3 months of the annual service fee."
+    },
+    {
+      "id": "12.2-e",
+      "clause": "e",
+      "rule_type": "fee",
+      "applicability": "per_policy",
+      "description": "Fixed reinstatement fee after lapse of more than 60 days",
+      "constraint": null,
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": {
+        "fee_name": "Reinstatement Fee",
+        "fee_structure": "fixed",
+        "fixed_amount": 250,
+        "rate": null,
+        "rate_basis": null,
+        "rate_period": null,
+        "payment_frequency": "conditional",
+        "minimum_amount": null,
+        "maximum_amount": null,
+        "trigger_condition": "policy is reinstated after a lapse of more than 60 days"
+      },
+      "raw_text": "Reinstatement Fee: $250 if the policy is reinstated after a lapse of more than 60 days."
+    }
+  ]
+}

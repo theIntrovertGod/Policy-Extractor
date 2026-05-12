@@ -1,0 +1,173 @@
+{
+  "source": {
+    "section_number": "5.1",
+    "section_title": "ELIGIBILITY CRITERIA",
+    "document_id": "sample_1_eligibility"
+  },
+  "extracted_at": "2026-05-11T12:00:00+00:00",
+  "rule_count": 8,
+  "rules": [
+    {
+      "id": "5.1-a",
+      "clause": "a",
+      "rule_type": "threshold",
+      "applicability": "per_applicant",
+      "description": "Minimum credit score for applicants",
+      "constraint": {
+        "subject": "applicant.credit_score",
+        "operator": ">=",
+        "value": 680,
+        "unit": null
+      },
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": null,
+      "raw_text": "Each applicant must have a credit score of at least 680."
+    },
+    {
+      "id": "5.1-b",
+      "clause": "b",
+      "rule_type": "limit",
+      "applicability": "per_policy",
+      "description": "Maximum coverage amount per single policy",
+      "constraint": {
+        "subject": "policy.coverage_amount",
+        "operator": "<=",
+        "value": 2000000,
+        "unit": "USD"
+      },
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": null,
+      "raw_text": "The maximum coverage amount for any single policy shall not exceed $2,000,000."
+    },
+    {
+      "id": "5.1-c1",
+      "clause": "c",
+      "rule_type": "threshold",
+      "applicability": "per_applicant",
+      "description": "Minimum credit score (same as 5.1-a, with portfolio cap)",
+      "constraint": {
+        "subject": "applicant.credit_score",
+        "operator": ">=",
+        "value": 680,
+        "unit": null
+      },
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": null,
+      "raw_text": "The applicant must have a credit score of at least 680, provided that no more than 15% of the total portfolio value may consist of policies for applicants with credit scores between 680 and 700."
+    },
+    {
+      "id": "5.1-c2",
+      "clause": "c",
+      "rule_type": "portfolio_limit",
+      "applicability": "portfolio",
+      "description": "Cap on low-band credit score policies in portfolio",
+      "constraint": {
+        "subject": "portfolio.pct_policies_credit_score_680_to_700",
+        "operator": "<=",
+        "value": 15,
+        "unit": "%"
+      },
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": null,
+      "raw_text": "The applicant must have a credit score of at least 680, provided that no more than 15% of the total portfolio value may consist of policies for applicants with credit scores between 680 and 700."
+    },
+    {
+      "id": "5.1-d",
+      "clause": "d",
+      "rule_type": "threshold",
+      "applicability": "per_applicant",
+      "description": "Maximum debt-to-income ratio, relaxed with qualified co-signer",
+      "constraint": {
+        "subject": "applicant.debt_to_income_ratio",
+        "operator": "<=",
+        "value": 40,
+        "unit": "%"
+      },
+      "conditions": [
+        {
+          "if_description": "Applicant has a co-signer with a credit score above 750",
+          "if_constraint": {
+            "subject": "cosigner.credit_score",
+            "operator": ">",
+            "value": 750,
+            "unit": null
+          },
+          "then_override": {
+            "subject": "applicant.debt_to_income_ratio",
+            "operator": "<=",
+            "value": 45,
+            "unit": "%"
+          }
+        }
+      ],
+      "exceptions": [],
+      "fee_details": null,
+      "raw_text": "The debt-to-income ratio shall not exceed 40%, or 45% if the applicant has a co-signer with a credit score above 750."
+    },
+    {
+      "id": "5.1-e",
+      "clause": "e",
+      "rule_type": "prohibition",
+      "applicability": "per_applicant",
+      "description": "No payment more than 30 days overdue at Review Date",
+      "constraint": {
+        "subject": "applicant.max_payment_overdue_days",
+        "operator": "<=",
+        "value": 30,
+        "unit": "days"
+      },
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": null,
+      "raw_text": "The applicant must not have any payment more than 30 days overdue as of the Review Date."
+    },
+    {
+      "id": "5.1-f",
+      "clause": "f",
+      "rule_type": "requirement",
+      "applicability": "per_applicant",
+      "description": "Applicant must be US resident or territory",
+      "constraint": {
+        "subject": "applicant.residence",
+        "operator": "must_be",
+        "value": ["United States", "US territories"],
+        "unit": null
+      },
+      "conditions": [],
+      "exceptions": [],
+      "fee_details": null,
+      "raw_text": "The applicant must reside in the United States or its territories."
+    },
+    {
+      "id": "5.1-g",
+      "clause": "g",
+      "rule_type": "threshold",
+      "applicability": "per_applicant",
+      "description": "Minimum annual income, reduced for assistance program enrollees",
+      "constraint": {
+        "subject": "applicant.annual_income",
+        "operator": ">=",
+        "value": 35000,
+        "unit": "USD"
+      },
+      "conditions": [],
+      "exceptions": [
+        {
+          "description": "Applicant is enrolled in an approved assistance program",
+          "override_constraint": {
+            "subject": "applicant.annual_income",
+            "operator": ">=",
+            "value": 25000,
+            "unit": "USD"
+          }
+        }
+      ],
+      "fee_details": null,
+      "raw_text": "No applicant shall have an annual income below $35,000, unless the applicant is enrolled in an approved assistance program, in which case the minimum income shall be $25,000."
+    }
+  ]
+}
